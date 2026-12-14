@@ -2,6 +2,10 @@
 
 from typing import Final
 
+from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import CONF_HOST, CONF_NAME
+from homeassistant.helpers.device_registry import DeviceInfo
+
 DOMAIN: Final = "panasonic_ub"
 CONF_KEY: Final = "secret_key"
 CONF_AUTH_ENABLE: Final = "auth_enable"
@@ -87,3 +91,14 @@ STATUS_MAPPING: Final = {
     "09": "PAUSED",
     "86": "SLOW_BACKWARD",
 }
+
+
+def device_info_for(entry: ConfigEntry) -> DeviceInfo:
+    """Shared device so the media player and buttons group together."""
+    return DeviceInfo(
+        identifiers={(DOMAIN, entry.entry_id)},
+        name=entry.data.get(CONF_NAME, DEFAULT_NAME),
+        manufacturer="Panasonic",
+        model="UB series Blu-ray player",
+        configuration_url=f"http://{entry.data[CONF_HOST]}",
+    )

@@ -35,5 +35,162 @@
     "error": {
       "invalid_key": "The player key must be exactly 32 characters and cannot be all zeros when authentication is enabled. Leave it blank when authentication is disabled."
     }
+  },
+  "entity": {
+    "button": {
+      "power_on": {
+        "name": "Power on"
+      },
+      "power_off": {
+        "name": "Power off"
+      },
+      "play": {
+        "name": "Play"
+      },
+      "pause": {
+        "name": "Pause"
+      },
+      "stop": {
+        "name": "Stop"
+      },
+      "skip_fwd": {
+        "name": "Skip forward"
+      },
+      "skip_rev": {
+        "name": "Skip back"
+      },
+      "scan_fwd": {
+        "name": "Fast forward"
+      },
+      "scan_rev": {
+        "name": "Rewind"
+      },
+      "open_close": {
+        "name": "Open/close tray"
+      },
+      "manual_skip_minus_10": {
+        "name": "Replay 10 s"
+      },
+      "manual_skip_plus_60": {
+        "name": "Skip 60 s"
+      },
+      "up": {
+        "name": "Up"
+      },
+      "down": {
+        "name": "Down"
+      },
+      "left": {
+        "name": "Left"
+      },
+      "right": {
+        "name": "Right"
+      },
+      "enter": {
+        "name": "OK"
+      },
+      "return": {
+        "name": "Return"
+      },
+      "info": {
+        "name": "Status"
+      },
+      "home": {
+        "name": "Home"
+      },
+      "option": {
+        "name": "Option"
+      },
+      "top_menu": {
+        "name": "Top menu"
+      },
+      "popup_menu": {
+        "name": "Pop-up menu"
+      },
+      "clear": {
+        "name": "Clear"
+      },
+      "setup": {
+        "name": "Setup"
+      },
+      "red": {
+        "name": "Red"
+      },
+      "green": {
+        "name": "Green"
+      },
+      "yellow": {
+        "name": "Yellow"
+      },
+      "blue": {
+        "name": "Blue"
+      },
+      "audio": {
+        "name": "Audio"
+      },
+      "subtitle": {
+        "name": "Subtitle"
+      },
+      "closed_caption": {
+        "name": "Closed caption"
+      },
+      "playback_info": {
+        "name": "Playback info"
+      },
+      "hdr_setting": {
+        "name": "HDR setting"
+      },
+      "picture_setting": {
+        "name": "Picture setting"
+      },
+      "sound_effect": {
+        "name": "Sound effect"
+      },
+      "high_clarity": {
+        "name": "High clarity sound"
+      },
+      "netflix": {
+        "name": "Netflix"
+      },
+      "internet": {
+        "name": "Home (internet)"
+      },
+      "mirroring": {
+        "name": "Mirroring"
+      },
+      "dot": {
+        "name": "Dot"
+      },
+      "digit_0": {
+        "name": "0"
+      },
+      "digit_1": {
+        "name": "1"
+      },
+      "digit_2": {
+        "name": "2"
+      },
+      "digit_3": {
+        "name": "3"
+      },
+      "digit_4": {
+        "name": "4"
+      },
+      "digit_5": {
+        "name": "5"
+      },
+      "digit_6": {
+        "name": "6"
+      },
+      "digit_7": {
+        "name": "7"
+      },
+      "digit_8": {
+        "name": "8"
+      },
+      "digit_9": {
+        "name": "9"
+      }
+    }
   }
 }

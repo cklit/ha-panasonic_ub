@@ -1,5 +1,7 @@
 # Home Assistant Integration for Panasonic UB Series Players
 
+> Fork of [matteoraf/ha-panasonic_ub](https://github.com/matteoraf/ha-panasonic_ub) that also exposes every remote key as a **button entity**.
+
 
 > [!WARNING]
 > This is an experimental component. I am not affiliated with Panasonic and this is not an official component from Panasonic. Use at your own risk.
@@ -10,6 +12,7 @@ This custom component integrates Panasonic UB-series Blu-ray players (e.g., UB82
 
 * **Media Player Entity**: Standard Home Assistant media player controls, where supported by the player's authentication mode.
 * **Two Operation Modes**: Supports standard firmware with authentication and modified firmware that permits unauthenticated control. Stock players still provide unauthenticated status and elapsed-position queries, but generally reject control commands without a player key.
+* **Button Entities**: Every remote key is a `button` entity on the player's device, so you can press it from a dashboard, an automation or a script without writing `remote_command` YAML.
 * **Custom Commands**: A dedicated service to send specific remote keys (e.g., `NETFLIX`, `HOME`, `POPUP_MENU`, `RED`, `GREEN`, etc.).
 * **Wake-on-LAN**: Supports turning the device on via network (ensure "Remote Start" is enabled in player settings).
 * **Real-time Status**: Polls the device for current playback status (Polling interval can be configured).
@@ -25,7 +28,7 @@ If this repository is not yet listed in the HACS default store, install it as a 
 1. Open **HACS** in Home Assistant.
 2. Open **Integrations** and select the three-dot menu in the upper-right corner.
 3. Select **Custom repositories**.
-4. Enter `https://github.com/matteoraf/ha-panasonic_ub` as the repository.
+4. Enter `https://github.com/cklit/ha-panasonic_ub` as the repository.
 5. Select **Integration** as the repository type.
 6. Select **Add** or **Download** and wait for the installation to complete.
 7. Restart Home Assistant.
@@ -73,6 +76,19 @@ The integration creates a standard media player entity, for example: `media_play
 
 * **State**: Reports `playing`, `paused`, `idle`, or `off`.
 * **Attributes**: Exposes detailed internal status codes (e.g., `TRAY_OPEN`, `MENU`) via the `detailed_status` attribute.
+
+### Button Entities
+
+Each remote key is exposed as a button on the player's device, e.g. `button.panasonic_blu_ray_netflix`, `button.panasonic_blu_ray_pop_up_menu`, `button.panasonic_blu_ray_up`.
+
+```yaml
+action: button.press
+target:
+  entity_id: button.panasonic_blu_ray_netflix
+```
+
+* **Power on** uses Wake-on-LAN (if a MAC address is configured) followed by the power-on command, and stays available while the player is off.
+* The number keys (`0`–`9`, `Dot`) are **disabled by default**. Enable them from the device page if you need them.
 
 ### Services
 

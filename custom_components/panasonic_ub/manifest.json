@@ -1,12 +1,12 @@
 {
   "domain": "panasonic_ub",
   "name": "Panasonic UB Blu-ray Player",
-  "documentation": "https://github.com/matteoraf/ha-panasonic_ub",
-  "issue_tracker": "https://github.com/matteoraf/ha-panasonic_ub/issues",
+  "documentation": "https://github.com/cklit/ha-panasonic_ub",
+  "issue_tracker": "https://github.com/cklit/ha-panasonic_ub/issues",
   "dependencies": [],
   "codeowners": [],
   "requirements": [],
-  "version": "0.0.6",
+  "version": "0.1.0",
   "config_flow": true,
   "iot_class": "local_polling"
 }

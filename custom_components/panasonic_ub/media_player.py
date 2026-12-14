@@ -26,7 +26,7 @@ from homeassistant.helpers.entity_platform import (
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.util.dt import utcnow
 
-from .const import COMMAND_MAPPING, DOMAIN, STATUS_MAPPING
+from .const import COMMAND_MAPPING, DOMAIN, STATUS_MAPPING, device_info_for
 from .coordinator import PanasonicUBCoordinator
 
 _LOGGER = logging.getLogger(__name__)
@@ -43,7 +43,7 @@ async def async_setup_entry(
     # Retrieve the coordinator created in __init__.py
     coordinator: PanasonicUBCoordinator = hass.data[DOMAIN][config_entry.entry_id]
 
-    entity = PanasonicBlurayEntity(name, coordinator, config_entry.entry_id)
+    entity = PanasonicBlurayEntity(name, coordinator, config_entry)
     async_add_entities([entity], True)
 
     # Register custom service
@@ -59,13 +59,14 @@ class PanasonicBlurayEntity(CoordinatorEntity, MediaPlayerEntity):
     """Representation of a Panasonic Blu-ray Player."""
 
     def __init__(
-        self, name: str, coordinator: PanasonicUBCoordinator, entry_id: str
+        self, name: str, coordinator: PanasonicUBCoordinator, entry: ConfigEntry
     ) -> None:
         """Initialize the entity."""
         super().__init__(coordinator)
         self._name = name
-        self._entry_id = entry_id
-        self._attr_unique_id = entry_id
+        self._entry_id = entry.entry_id
+        self._attr_unique_id = entry.entry_id
+        self._attr_device_info = device_info_for(entry)
 
     def _handle_coordinator_update(self) -> None:
         """Record when the reported playback position was refreshed."""
